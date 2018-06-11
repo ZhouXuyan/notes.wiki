@@ -3,10 +3,14 @@
 
 在centos 7下，使用全新命令行工具nmcli设置
 # nmcli connection show
+
 名称  UUID                                  类型            设备 
 eth0  9824f7fc-955d-4b4a-8f65-f9f2b3db6e45  802-3-ethernet  eth0 
+
 # nmcli con mod eth0 ipv4.dns "114.114.114.114 8.8.8.8"
+
 # nmcli con up eth0
+
 成功激活的连接（D-Bus 激活路径：/org/freedesktop/NetworkManager/ActiveConnection/1）
 
 (2) 安装wget
