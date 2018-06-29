@@ -1,5 +1,7 @@
 单例模式是指：保证一个类仅有一个实例，并提供一个访问它的全局访问点。
+
 使用__new__方法实现单例：
+
       class Singleton(object)
           def __new__(cls, *args, **kw):
               if not hasattr(cls, '_instance'):
@@ -14,5 +16,7 @@ new()后调用的就是init()函数，new()的返回值就是init()的self。
 则调用父类的new()方法生成一个父类对象，赋值给_instance，并将其返回。
 此时Singleton类中增加了一个_instance属性，以后每次实例化Singleton对象，实例化的都是该_instance。
 通过在第一次实例化Singleton对象前后分别调用：
+
       dir(Singleton)
+
 可以清楚看到类属性发生变化，增加了_instance属性，以后每次实例化返回的其实都是同一个对象。
