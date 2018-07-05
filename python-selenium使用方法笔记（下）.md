@@ -222,5 +222,5 @@ https://seleniumhq.github.io/selenium/docs/api/py/api.html
 
 或：
 
-http://selenium-python.readthedocs.io/api.html#module-selenium.webdriver.common.action_chains
+http://selenium-python.readthedocs.io/api.html
 
