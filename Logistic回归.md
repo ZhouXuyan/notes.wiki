@@ -83,3 +83,35 @@ https://www.desmos.com/calculator/bgontvxotm
               print weights, "*"*10 , dataMatrix[i], "*"*10 , error
               weights = weights + alpha * error * dataMatrix[i]
           return weights
+
+NOTE:随机梯度上升算法与梯度上升算法在代码上很相似，但也有一些区别: 第一，后者的变量 h 和误差 error 都是向量，而前者则全是数值；第二，前者没有矩阵的转换过程，所有变量的数据类型都是 NumPy 数组。
+
+针对这个问题，我们改进了之前的随机梯度上升算法，如下:
+
+      # 随机梯度上升算法（随机化）
+      def stocGradAscent1(dataMatrix, classLabels, numIter=150):
+          m,n = shape(dataMatrix)
+          weights = ones(n)   # 创建与列数相同的矩阵的系数矩阵，所有的元素都是1
+          # 随机梯度, 循环150,观察是否收敛
+          for j in range(numIter):
+              # [0, 1, 2 .. m-1]
+              dataIndex = range(m)
+              for i in range(m):
+                  # i和j的不断增大，导致alpha的值不断减少，但是不为0
+                  alpha = 4/(1.0+j+i)+0.0001    # alpha 会随着迭代不断减小，但永远不会减小到0，因为后边还有一个常数项0.0001
+                  # 随机产生一个 0～len()之间的一个值
+                  # random.uniform(x, y) 方法将随机生成下一个实数，它在[x,y]范围内,x是这个范围内的最小值，y是这个范围内的最大值。
+                  randIndex = int(random.uniform(0,len(dataIndex)))
+                  # sum(dataMatrix[i]*weights)为了求 f(x)的值， f(x)=a1*x1+b2*x2+..+nn*xn
+                  h = sigmoid(sum(dataMatrix[dataIndex[randIndex]]*weights))
+                  error = classLabels[dataIndex[randIndex]] - h
+                  # print weights, '__h=%s' % h, '__'*20, alpha, '__'*20, error, '__'*20, dataMatrix[randIndex]
+                  weights = weights + alpha * error * dataMatrix[dataIndex[randIndex]]
+                  del(dataIndex[randIndex])
+          return weights
+
+上面的改进版随机梯度上升算法，我们修改了两处代码。
+
+第一处改进为 alpha 的值。alpha 在每次迭代的时候都会调整，这回缓解上面波动图的数据波动或者高频波动。另外，虽然 alpha 会随着迭代次数不断减少，但永远不会减小到 0，因为我们在计算公式中添加了一个常数项。
+
+第二处修改为 randIndex 更新，这里通过随机选取样本拉来更新回归系数。这种方法将减少周期性的波动。这种方法每次随机从列表中选出一个值，然后从列表中删掉该值（再进行下一次迭代）。
