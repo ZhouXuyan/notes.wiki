@@ -18,6 +18,7 @@
       #vi /etc/resolv.conf
 
 删除默认的配置
+
 (2) 安装wget
 
       #yum install wget
