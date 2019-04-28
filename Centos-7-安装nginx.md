@@ -46,7 +46,7 @@ openssl安装，Nginx提供http和https协议
 首先将下载目录定位到自己新建的目录中去。
 我选择的是/usr/local/
 
-去https://nginx.org/en/download.html查看stable version
+去 https://nginx.org/en/download.html 查看stable version
 
       #wget -c https://nginx.org/download/nginx-1.12.2.tar.gz
       #tar -zxvf nginx-1.12.2.tar.gz
