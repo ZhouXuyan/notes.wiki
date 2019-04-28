@@ -14,7 +14,9 @@
       #nmcli con up eth0
 
 成功激活的连接（D-Bus 激活路径：/org/freedesktop/NetworkManager/ActiveConnection/1）
+
       #vi /etc/resolv.conf
+
 删除默认的配置
 (2) 安装wget
 
