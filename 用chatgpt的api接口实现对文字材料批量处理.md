@@ -3,7 +3,7 @@
 2、一个有效的ChatGpt账号  
 3、电脑部署适合的python环境，建议使用anaconda  
 # 二、代码部分
-依赖包  
+1、引入依赖包  
 ```python
 import openai  
 import json  
@@ -11,7 +11,7 @@ import os
 import pandas as pd  
 from openai.error import RateLimitError
 ```
-参数配置，包括vpn端口和api密钥
+2、参数配置，包括vpn端口和api密钥
 ```python
 #根据梯子的配置填端口号
 os.environ["HTTP_PROXY"]="127.0.0.1:****"
@@ -19,20 +19,20 @@ os.environ["HTTPS_PROXY"]="127.0.0.1:****"
 #API_KEY,去openai官网登录账号获取
 openai_api_key="sk-*******************************I4Rp"
 ``` 
-配置key
+3、配置key
 ```python
 def get_api_key():
     return openai_api_key
 
 openai.api_key=get_api_key()
 ```
-加载原始文件至dataframe
+4、加载原始文件至dataframe
 ```python
 csv = 'C:\\Users\\Administrator\\Desktop\\gpt_test.csv'
 file_input=pd.read_csv(open(csv,'r',encoding='UTF-8'),error_bad_lines=False)
 file_input.head()
 ```
-遍历dataframe顺序上传，接收chatgpt的回答
+5、遍历dataframe顺序上传，接收chatgpt的回答
 ```python
 #循环列表，顺序对话
 for i in range(file_input.shape[0]):
@@ -60,11 +60,11 @@ for i in range(file_input.shape[0]):
         time.sleep(e.retry_after)
         continue
 ```
-检查效果
+6、检查效果
 ```python
 df_result.head()
 ```
-调整格式输出
+7、调整格式输出
 ```python
 df_result['contact_id']=file_input['contact_id']
 df_result['asr_text']=file_input['asr_text']
